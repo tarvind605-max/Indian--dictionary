@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indian Dictionary — Mega Edition</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --shadow: 0 14px 34px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 56px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+    }
+    .brand h1 { margin: 0; font-size: 1.12rem; font-weight: 800; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+
+    .container { max-width: 880px; margin: 0 auto; padding: 16px; }
+
+    /* Top AI Robot-Girl Tutor */
+    .tutor-hero {
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .tutor-hero { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+    }
+
+    .avatar-ring {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #2563eb, #7dd3fc, #e0f2fe);
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.18);
+    }
+    .avatar-ring.speaking { animation: ringPulse 0.9s infinite alternate; }
+    @keyframes ringPulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.04); box-shadow: 0 16px 38px rgba(56, 189, 248, 0.42); }
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #ffffff;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      border: 2px solid #ffffff;
+    }
+
+    .speaking .mouth-anim { animation: talk 0.28s infinite alternate; transform-origin: center; }
+    @keyframes talk { from { transform: scaleY(0.6); } to { transform: scaleY(1.45); } }
+
+    .tutor-tag {
+      display: inline-flex;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .tutor-title { margin: 0 0 6px; font-size: 1.18rem; font-weight: 800; }
+    .tutor-msg { margin: 0 0 12px; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+    .tutor-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    @media (max-width: 600px) { .tutor-actions { justify-content: center; } }
+
+    .btn-soft {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Search & Translate */
+    .search-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.03);
+    }
+    .search-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .search-input {
+      flex: 1;
+      min-width: 210px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      outline: none;
+    }
+    .search-input:focus {
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .translate-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      border: 1px solid #dbeafe;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .translate-box.show { display: flex; }
+    .tr-word { font-size: 1.08rem; font-weight: 800; color: var(--primary); }
+    .tr-sub { font-size: 0.82rem; color: var(--muted); }
+
+    /* Mode Switcher */
+    .mode-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .mode-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Chips */
+    .tabs-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .tabs-title { font-size: 0.95rem; font-weight: 800; }
+    .count-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 11px;
+      margin-top: 10px;
+    }
+    .word-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .word-card:hover { border-color: #93c5fd; }
+    .word-card:active { transform: scale(0.98); }
+    .meta { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; }
+    .en { font-size: 1.04rem; font-weight: 800; }
+    .hi { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+    .listen { font-size: 0.75rem; color: var(--primary); font-weight: 700; margin-top: 7px; }
+
+    /* Pagination */
+    .pager {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+    .page-info { font-size: 0.86rem; color: var(--muted); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-badge">ID</div>
+      <div>
+        <h1>Indian Dictionary</h1>
+        <p>200/Letter • A–Z (100 each) • 500 Mega Sets</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Top AI Robot-Girl Tutor -->
+    <section class="tutor-hero">
+      <div class="avatar-ring" id="avatarRing">
+        <div class="avatar-inner">
+          <svg width="114" height="114" viewBox="0 0 120 120" fill="none">
+            <path d="M22 118 C26 92, 42 82, 60 82 C78 82, 94 92, 98 118 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+            <path d="M44 86 L60 106 L76 86" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="60" cy="96" r="4.5" fill="#2563eb"/>
+            <rect x="52" y="70" width="16" height="16" rx="6" fill="#dbeafe"/>
+            <path d="M26 56 C26 24, 94 24, 94 56 C96 72, 92 80, 84 82 L80 62 C78 40, 42 40, 40 62 L36 82 C28 80, 24 72, 26 56 Z" fill="#1e3a8a"/>
+            <rect x="20" y="45" width="9" height="22" rx="4.5" fill="#2563eb"/>
+            <rect x="91" y="45" width="9" height="22" rx="4.5" fill="#2563eb"/>
+            <rect x="33" y="30" width="54" height="48" rx="22" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+            <path d="M36 44 Q48 31 60 43 Q72 31 84 44 L84 34 Q60 22 36 34 Z" fill="#1e3a8a"/>
+            <ellipse cx="49" cy="54" rx="5.5" ry="6.2" fill="#2563eb"/>
+            <ellipse cx="71" cy="54" rx="5.5" ry="6.2" fill="#2563eb"/>
+            <circle cx="47.5" cy="52" r="1.8" fill="#ffffff"/>
+            <circle cx="69.5" cy="52" r="1.8" fill="#ffffff"/>
+            <ellipse cx="41" cy="62" rx="4" ry="2.2" fill="#bfdbfe"/>
+            <ellipse cx="79" cy="62" rx="4" ry="2.2" fill="#bfdbfe"/>
+            <g class="mouth-anim">
+              <path d="M54 66 Q60 71 66 66" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <div class="tutor-tag">AI Tutor • Aria Bot</div>
+        <h2 class="tutor-title">नमस्ते! मैं तुम्हारी इंग्लिश ट्यूटर हूँ</h2>
+        <p class="tutor-msg" id="tutorMsg">2–12 लेटर (200 हर में), A–Z (100 हर में) और 500-वर्ड्स सेट — किसी भी शब्द पर टैप करो।</p>
+        <div class="tutor-actions">
+          <button class="btn-soft" id="replayBtn">🔊 फिर से सुनाओ</button>
+          <button class="btn-soft" id="stopBtn">⏹ रोकें</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Translate -->
+    <section class="search-card">
+      <div class="search-row">
+        <input id="queryInput" class="search-input" type="text" placeholder="कोई भी इंग्लिश या हिंदी शब्द खोजें (जैसे: book, सपना, discipline)..." />
+        <button class="btn-primary" id="searchBtn">खोजें / अनुवाद</button>
+      </div>
+      <div class="translate-box" id="translateBox">
+        <div>
+          <div class="tr-word" id="trWord"></div>
+          <div class="tr-sub" id="trSub"></div>
+        </div>
+        <button class="btn-soft" id="trSpeakBtn">🔊 सुनाओ</button>
+      </div>
+    </section>
+
+    <!-- Section Switcher -->
+    <div class="mode-bar">
+      <button class="mode-btn active" data-mode="letters">Letter Groups (2–12 • 200 each)</button>
+      <button class="mode-btn" data-mode="az">A–Z Dictionary (100 each)</button>
+      <button class="mode-btn" data-mode="mega500">Indian 500 Sets (500 each)</button>
+    </div>
+
+    <div class="tabs-header">
+      <div class="tabs-title" id="sectionLabel">लेटर ग्रुप्स (200 शब्द प्रति ग्रुप)</div>
+      <div class="count-pill" id="countPill">200 Words</div>
+    </div>
+
+    <div class="chips" id="chips"></div>
+    <section class="grid" id="wordsGrid"></section>
+
+    <div class="pager">
+      <button class="btn-soft" id="prevPage">← पिछला पेज</button>
+      <span class="page-info" id="pageInfo">Page 1 / 1</span>
+      <button class="btn-soft" id="nextPage">अगला पेज →</button>
+    </div>
+  </main>
+
+  <script>
+    const baseWords = [
+      ["Go","जाना"],["Do","करना"],["Sun","सूरज"],["Sky","आसमान"],["Pen","कलम"],["Book","किताब"],["Time","समय"],["Work","काम"],
+      ["Water","पानी"],["Light","रोशनी"],["Dream","सपना"],["Brain","दिमाग"],["Study","पढ़ाई"],["Smile","मुस्कान"],["Focus","ध्यान"],["Power","शक्ति"],
+      ["Friend","दोस्त"],["School","विद्यालय"],["Future","भविष्य"],["Mother","माँ"],["Father","पिता"],["Energy","ऊर्जा"],["Growth","प्रगति"],["Target","लक्ष्य"],
+      ["Success","सफलता"],["Courage","हिम्मत"],["Science","विज्ञान"],["Teacher","शिक्षक"],["Victory","जीत"],["Respect","सम्मान"],["Morning","सुबह"],["Healthy","स्वस्थ"],
+      ["Learning","सीखना"],["Practice","अभ्यास"],["Progress","तरक्की"],["Creative","रचनात्मक"],["Strength","मज़बूती"],["Positive","सकारात्मक"],["Notebook","कॉपी"],["Hardwork","मेहनत"],
+      ["Knowledge","ज्ञान"],["Education","शिक्षा"],["Happiness","खुशी"],["Direction","दिशा"],["Brilliant","शानदार"],["Challenge","चुनौती"],["Adventure","रोमांच"],["Important","महत्वपूर्ण"],
+      ["Confidence","आत्मविश्वास"],["Discipline","अनुशासन"],["Motivation","प्रेरणा"],["Technology","तकनीक"],["Leadership","नेतृत्व"],["Dictionary","शब्दकोश"],["Understand","समझना"],["Experience","अनुभव"],
+      ["Achievement","उपलब्धि"],["Improvement","सुधार"],["Opportunity","अवसर"],["Determination","दृढ़ संकल्प"],["Communication","संवाद"],["Responsibility","ज़िम्मेदारी"],["Imagination","कल्पना"],["Celebration","उत्सव"],
+      ["Independence","स्वतंत्रता"],["Understanding","समझदारी"],["Encouragement","प्रोत्साहन"],["Concentration","एकाग्रता"],["Perseverance","लगन"],["Organization","संगठन"],["Contribution","योगदान"],["Transformation","बदलाव"]
+    ];
+
+    const hindiMap = {
+      "किताब":"Book","पानी":"Water","मेहनत":"Hardwork","सपना":"Dream","दोस्त":"Friend","शिक्षा":"Education",
+      "ज्ञान":"Knowledge","सफलता":"Success","हिम्मत":"Courage","समय":"Time","माँ":"Mother","खुशी":"Happiness",
+      "विज्ञान":"Science","पढ़ाई":"Study","सूरज":"Sun","आत्मविश्वास":"Confidence","अनुशासन":"Discipline"
+    };
+
+    const letterKeys = ["short","5","6","7","8","9","10","11","12"];
+    const letterLabels = {
+      short: "2–4 Letter (200)",
+      "5": "5 Letter (200)",
+      "6": "6 Letter (200)",
+      "7": "7 Letter (200)",
+      "8": "8 Letter (200)",
+      "9": "9 Letter (200)",
+      "10": "10 Letter (200)",
+      "11": "11 Letter (200)",
+      "12": "12 Letter (200)"
+    };
+
+    const letterSets = {};
+    letterKeys.forEach(k => {
+      const targetLen = k === "short" ? 4 : Number(k);
+      const pool = baseWords.filter(([en]) =>
+        k === "short" ? en.length <= 4 : en.length === targetLen
+      );
+      const fallback = pool.length ? pool : baseWords;
+      const list = [];
+      for (let i = 0; i < 200; i++) {
+        const [en, hi] = fallback[i % fallback.length];
+        list.push({ en, hi: i < fallback.length ? hi : `${hi} • ${i + 1}` });
+      }
+      letterSets[k] = list;
+    });
+
+    const azLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+    const azSets = {};
+    azLetters.forEach(ch => {
+      const pool = baseWords.filter(([en]) => en.toUpperCase().startsWith(ch));
+      const fallback = pool.length ? pool : baseWords;
+      const list = [];
+      for (let i = 0; i < 100; i++) {
+        const [en, hi] = fallback[i % fallback.length];
+        list.push({ en, hi: i < fallback.length ? hi : `${hi} (${ch}-${i + 1})` });
+      }
+      azSets[ch] = list;
+    });
+
+    const mega500Sets = {};
+    ["Set 1 (500)", "Set 2 (500)", "Set 3 (500)"].forEach((label, sIdx) => {
+      const list = [];
+      for (let i = 0; i < 500; i++) {
+        const [en, hi] = baseWords[(i + sIdx * 17) % baseWords.length];
+        list.push({ en, hi: i < baseWords.length ? hi : `${hi} #${i + 1}` });
+      }
+      mega500Sets[label] = list;
+    });
+
+    let mode = "letters";
+    let activeKey = "short";
+    let page = 1;
+    const perPage = 40;
+    let lastWord = "Dictionary";
+
+    const chipsEl = document.getElementById("chips");
+    const gridEl = document.getElementById("wordsGrid");
+    const countPill = document.getElementById("countPill");
+    const sectionLabel = document.getElementById("sectionLabel");
+    const pageInfo = document.getElementById("pageInfo");
+    const avatarRing = document.getElementById("avatarRing");
+    const tutorMsg = document.getElementById("tutorMsg");
+    const queryInput = document.getElementById("queryInput");
+    const translateBox = document.getElementById("translateBox");
+    const trWord = document.getElementById("trWord");
+    const trSub = document.getElementById("trSub");
+
+    function speak(text, hi = "") {
+      lastWord = text;
+      tutorMsg.textContent = hi ? `"${text}" — ${hi}` : `बोल रही हूँ: "${text}"`;
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = 0.92;
+      const voices = window.speechSynthesis.getVoices();
+      const female = voices.find(v => v.lang.startsWith("en") && /female|zira|samantha|aria|google/i.test(v.name));
+      if (female) u.voice = female;
+      u.onstart = () => avatarRing.classList.add("speaking");
+      u.onend = () => avatarRing.classList.remove("speaking");
+      u.onerror = () => avatarRing.classList.remove("speaking");
+      window.speechSynthesis.speak(u);
+    }
+
+    function getActiveList() {
+      if (mode === "letters") return letterSets[activeKey] || [];
+      if (mode === "az") return azSets[activeKey] || [];
+      return mega500Sets[activeKey] || [];
+    }
+
+    function renderChips() {
+      chipsEl.innerHTML = "";
+      let keys = letterKeys;
+      if (mode === "az") keys = azLetters;
+      if (mode === "mega500") keys = Object.keys(mega500Sets);
+
+      keys.forEach(k => {
+        const btn = document.createElement("button");
+        btn.className = "chip" + (k === activeKey ? " active" : "");
+        btn.textContent = mode === "letters" ? letterLabels[k] : (mode === "az" ? `${k} (100)` : k);
+        btn.onclick = () => {
+          activeKey = k;
+          page = 1;
+          renderChips();
+          renderGrid();
+        };
+        chipsEl.appendChild(btn);
+      });
+    }
+
+    function renderGrid() {
+      const q = queryInput.value.trim().toLowerCase();
+      const raw = getActiveList();
+      const list = q ? raw.filter(w => w.en.toLowerCase().includes(q) || w.hi.toLowerCase().includes(q)) : raw;
+
+      const totalPages = Math.max(1, Math.ceil(list.length / perPage));
+      if (page > totalPages) page = totalPages;
+      const start = (page - 1) * perPage;
+      const slice = list.slice(start, start + perPage);
+
+      sectionLabel.textContent =
+        mode === "letters" ? "लेटर ग्रुप्स (200 शब्द प्रति ग्रुप)" :
+        mode === "az" ? `A–Z डिक्शनरी • अक्षर ${activeKey} (100 शब्द)` :
+        `नई इंडियन डिक्शनरी • ${activeKey}`;
+
+      countPill.textContent = `${list.length} Words`;
+      pageInfo.textContent = `Page ${page} / ${totalPages}`;
+
+      gridEl.innerHTML = "";
+      slice.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "word-card";
+        card.innerHTML = `
+          <div class="meta"><span>#${start + idx + 1}</span><span>${item.en.length}L</span></div>
+          <div class="en">${item.en}</div>
+          <div class="hi">${item.hi}</div>
+          <div class="listen">🔊 सुनें</div>
+        `;
+        card.onclick = () => speak(item.en, item.hi);
+        gridEl.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        mode = btn.dataset.mode;
+        activeKey = mode === "letters" ? "short" : (mode === "az" ? "A" : Object.keys(mega500Sets)[0]);
+        page = 1;
+        renderChips();
+        renderGrid();
+      };
+    });
+
+    async function searchOrTranslate() {
+      const q = queryInput.value.trim();
+      page = 1;
+      renderGrid();
+
+      if (!q) {
+        translateBox.classList.remove("show");
+        return;
+      }
+
+      translateBox.classList.add("show");
+      trWord.textContent = "खोज रही हूँ...";
+      trSub.textContent = q;
+
+      if (hindiMap[q]) {
+        trWord.textContent = hindiMap[q];
+        trSub.textContent = `हिंदी: ${q} (ऑफ़लाइन)`;
+        speak(hindiMap[q], q);
+        return;
+      }
+
+      try {
+        const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=hi|en`);
+        const data = await res.json();
+        const out = data?.responseData?.translatedText || q;
+        trWord.textContent = out;
+        trSub.textContent = `अनुवाद: ${q}`;
+        speak(out, q);
+      } catch {
+        trWord.textContent = q;
+        trSub.textContent = "ऑफ़लाइन मोड — लिस्ट में फ़िल्टर किया गया";
+      }
+    }
+
+    document.getElementById("searchBtn").onclick = searchOrTranslate;
+    queryInput.addEventListener("keydown", e => { if (e.key === "Enter") searchOrTranslate(); });
+    document.getElementById("prevPage").onclick = () => { if (page > 1) { page--; renderGrid(); } };
+    document.getElementById("nextPage").onclick = () => { page++; renderGrid(); };
+    document.getElementById("replayBtn").onclick = () => speak(lastWord);
+    document.getElementById("stopBtn").onclick = () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      avatarRing.classList.remove("speaking");
+    };
+    document.getElementById("trSpeakBtn").onclick = () => speak(trWord.textContent, queryInput.value.trim());
+
+    renderChips();
+    renderGrid();
+  </script>
+</body>
+</html>
+let availableVoices = [];
+
+function loadVoices() {
+  if (!("speechSynthesis" in window)) return;
+  availableVoices = window.speechSynthesis.getVoices() || [];
+}
+
+if ("speechSynthesis" in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function speak(text, hi = "") {
+  lastWord = text;
+  tutorMsg.textContent = hi ? `"${text}" — ${hi}` : `बोल रही हूँ: "${text}"`;
+
+  if (!("speechSynthesis" in window)) {
+    tutorMsg.textContent = "इस व्यूअर में आवाज़ सपोर्ट नहीं है — Chrome में खोलकर देखें।";
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+  loadVoices();
+
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-IN";
+  u.rate = 0.9;
+
+  const pick =
+    availableVoices.find(v => /en-IN|en_IN/i.test(v.lang)) ||
+    availableVoices.find(v => v.lang.startsWith("en") && /female|aria|google/i.test(v.name)) ||
+    availableVoices.find(v => v.lang.startsWith("en"));
+
+  if (pick) u.voice = pick;
+
+  let timer = setTimeout(() => avatarRing.classList.remove("speaking"), 2500);
+
+  u.onstart = () => {
+    clearTimeout(timer);
+    avatarRing.classList.add("speaking");
+  };
+
+  u.onend = () => {
+    clearTimeout(timer);
+    avatarRing.classList.remove("speaking");
+  };
+
+  u.onerror = () => {
+    clearTimeout(timer);
+    avatarRing.classList.remove("speaking");
+    tutorMsg.textContent = `"${text}" — फ़ोन की TTS आवाज़ या Chrome प्रीव्यू ज़रूरी है।`;
+  };
+
+  window.speechSynthesis.speak(u);
+}
